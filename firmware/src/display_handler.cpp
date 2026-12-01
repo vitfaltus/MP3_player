@@ -17,10 +17,6 @@ DisplayHandler::DisplayHandler()
     display.setFont(&Org_01);
     drawOnBoot();
 }
-DisplayHandler::~DisplayHandler()
-{
-        delete SongName;
-}
 
 void DisplayHandler::initTopBanner(const float volt, const float vol, const bool sd)
 {
@@ -51,19 +47,22 @@ void DisplayHandler::drawTopBanner()
     display.display();
 }
 
-void DisplayHandler::changeSongName(const char* song_path)
+void DisplayHandler::changeSong(const char* songName, const char* artistName)
 {
-    SongName = parseName(song_path);
-
-    display.setTextWrap(false);
     display.fillRect(0, 19, 122, 19, 0x0000);
     display.setTextColor(1);
     display.setTextSize(2);
     display.setTextWrap(false);
     display.setCursor(15, 28);
-    display.print(SongName);
+    display.print(songName);
+
+    display.setTextSize(1);
+    display.setCursor(35, 40);
+    display.print(artistName);
+
     display.display();
 }
+
 void DisplayHandler::changeBatteryVoltage(const float battery_voltage)
 {
     topBanner.voltage = battery_voltage;
@@ -129,20 +128,13 @@ void DisplayHandler::drawSongTemplate()
 
     display.display();
 }
-void DisplayHandler::showSongScreen(const char* song_path,
+void DisplayHandler::showSongScreen(const char* songName, const char* artistName,
                                       const float battery_voltage, const float volume_level)
 {
-
-    // Display.setTextSize(1);
-    // Display.setCursor(35, 40);
-    // Display.print("Artist Name");
-    // string 4
-    //Display.setCursor(94, 11);
-
     dimScreen(true);
     drawSongTemplate();
     changeVolumeLevel(volume_level);
-    changeSongName(song_path);
+    changeSong(songName, artistName);
     changeBatteryVoltage(battery_voltage);
     drawPause();
     dimScreen(false);
@@ -327,29 +319,6 @@ void DisplayHandler::drawOnBoot()
     display.println("\\(^_^)/");
     display.display();
 }
-char* DisplayHandler::parseName(const char* song_path)
-{
-    size_t last_slash_idx = 0;
-    size_t current_idx = 0;
-    while (song_path[current_idx] != '\0')
-    {
-        if (song_path[current_idx] == '/')
-        {
-            last_slash_idx = current_idx;
-        }
-        current_idx++;
-    }
-
-    if (last_slash_idx > strlen(song_path) - 1)
-    {
-        return nullptr;
-    }
-
-    const char* tmp_name = song_path + last_slash_idx + 1;
-    char* song_name = strdup(tmp_name);
-    return song_name;
-}
-
 
 bool DisplayHandler::displayDimmingRoutine(
     const InputHandler::ButtonPress ButtonInput)

@@ -28,7 +28,7 @@ DecisionMaker::DecisionMaker()
     delete[] tmp;
 
 
-    displayHandler->showSongScreen(SongPlayer->getSongName(),
+    displayHandler->showSongScreen(SongPlayer->getCurrentSongName(), SongPlayer->getCurrentSongArtist(),
                                     BatteryManager::getBatteryVoltage(),
                                     AudioSettings->getVolume());
 
@@ -88,8 +88,8 @@ void DecisionMaker::songPlayingAction(const InputHandler::ButtonPress buttonPres
         break;
     case InputHandler::LeftButtonLongPress: // previous song
         SongPlayer->playPreviousSong(AudioSettings);
-        displayHandler->changeSongName(SongPlayer->getSongName());
-        FileSystemManager->setCurrentSongPath(SongPlayer->getSongName());
+        displayHandler->changeSong(SongPlayer->getCurrentSongName(), SongPlayer->getCurrentSongArtist());
+        FileSystemManager->setCurrentSongPath(SongPlayer->getSongPath());
         break;
     case InputHandler::MiddleButtonPress: // pause/play song
         if (SongPlayer->isPaused())
@@ -117,16 +117,16 @@ void DecisionMaker::songPlayingAction(const InputHandler::ButtonPress buttonPres
         break;
     case InputHandler::RightButtonLongPress: // next song
         SongPlayer->playNextSong(AudioSettings);
-        displayHandler->changeSongName(SongPlayer->getSongName());
-        FileSystemManager->setCurrentSongPath(SongPlayer->getSongName());
+        displayHandler->changeSong(SongPlayer->getCurrentSongName(), SongPlayer->getCurrentSongArtist());
+        FileSystemManager->setCurrentSongPath(SongPlayer->getSongPath());
         break;
     default:
         break;
     }
     if (SongPlayer->playerLoop(AudioSettings))
     {
-        displayHandler->changeSongName(SongPlayer->getSongName());
-        FileSystemManager->setCurrentSongPath(SongPlayer->getSongName());
+        displayHandler->changeSong(SongPlayer->getCurrentSongName(), SongPlayer->getCurrentSongArtist());
+        FileSystemManager->setCurrentSongPath(SongPlayer->getSongPath());
     }
 }
 
@@ -191,7 +191,7 @@ void DecisionMaker::songSelectAction(const InputHandler::ButtonPress buttonPress
             SongPlayer->rollToSong(DisplaySongArr[1]);
         }
         changeToSongPlaying();
-        FileSystemManager->setCurrentSongPath(SongPlayer->getSongName());
+        FileSystemManager->setCurrentSongPath(SongPlayer->getSongPath());
         break;
     case InputHandler::MiddleButtonLongPress: // back to menu
         changeToMenu();
@@ -358,7 +358,7 @@ void DecisionMaker::shiftSongSelectorDown()
 void DecisionMaker::changeToSongPlaying()
 {
     DeviceState = song_playing;
-    displayHandler->showSongScreen(SongPlayer->getSongName(),
+    displayHandler->showSongScreen(SongPlayer->getCurrentSongName(), SongPlayer->getCurrentSongArtist(),
                                BatteryManager::getBatteryVoltage(),
                                AudioSettings->getVolume());
     //reset the dimming timer

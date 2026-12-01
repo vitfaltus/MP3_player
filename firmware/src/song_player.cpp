@@ -163,6 +163,7 @@ void C_SongPlayer::playNextSong(const C_AudioSettings* audio)
 
     Serial.print("Now playing ");
     Serial.println(CurrentSong->getSongPath());
+    parseCurrentSongPath(currentSongName, currentArtistName);
 }
 
 void C_SongPlayer::playPreviousSong(const C_AudioSettings* audio)
@@ -181,6 +182,7 @@ void C_SongPlayer::playPreviousSong(const C_AudioSettings* audio)
 
         Serial.print("Now playing ");
         Serial.println(CurrentSong->getSongPath());
+        parseCurrentSongPath(currentSongName, currentArtistName);
     }
     else
     {
@@ -246,7 +248,76 @@ bool C_SongPlayer::getThreeSongNames(unsigned song_start_position,std::array<cha
     return true;
 }
 
-char* C_SongPlayer::getSongName() const
+void C_SongPlayer::parseCurrentSongPath( char songName[config::SizeConstraints::maxStringLength],
+    char artistName[config::SizeConstraints::maxStringLength])
+{
+
+    const char* songPath = CurrentSong->getSongPath();
+    if (!songPath) return;
+
+    uint16_t pathCounter = 0;
+    uint8_t nameCounter = 0;
+    uint8_t artistCounter = 0;
+
+    bool nameParsed = false;
+
+
+    if (songPath[pathCounter] == '/') pathCounter++;
+
+
+    while (songPath[pathCounter] != '\0')
+    {
+        if (nameParsed)
+        {
+            if (nameCounter >= config::SizeConstraints::maxStringLength-1)
+            {
+                songName[config::SizeConstraints::maxStringLength-1] = '\0';
+                return;
+            }
+            songName[nameCounter] = songPath[pathCounter];
+            nameCounter++;
+
+        }
+
+        else if (songPath[pathCounter] == '-')
+        {
+            nameParsed = true;
+        }
+        else
+        {
+            if (artistCounter >= config::SizeConstraints::maxStringLength-1)
+            {
+                artistName[config::SizeConstraints::maxStringLength-1] = '\0';
+                songName[0] = '\0';
+                return;
+            }
+            artistName[artistCounter] = songPath[pathCounter];
+            artistCounter++;
+        }
+        pathCounter++;
+    }
+
+    songName[nameCounter < config::SizeConstraints::maxStringLength - 1 ?
+        ++nameCounter : nameCounter] = '\0';
+    artistName[artistCounter < config::SizeConstraints::maxStringLength -1 ?
+        ++artistCounter : artistCounter] = '\0';
+
+
+}
+
+char* C_SongPlayer::getSongPath() const
 {
     return CurrentSong->getSongPath();
 }
+
+char* C_SongPlayer::getCurrentSongName()
+{
+    return currentSongName;
+}
+
+char* C_SongPlayer::getCurrentSongArtist()
+{
+    return currentArtistName;
+}
+
+

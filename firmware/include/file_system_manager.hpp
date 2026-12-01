@@ -14,13 +14,14 @@ class C_FileSystemManager {
   void setCurrentSongPath(const char* path) const;
 
 
-    [[nodiscard]] float getDefaultVolume() const;
-    void setDefaultVolume(float volume) const;
 
-    [[nodiscard]] uint8_t getTimeoutTimeSeconds() const;
-    void setTimeoutTime(uint8_t time_seconds) const;
+  float getDefaultVolume() const;
+  void setDefaultVolume(float volume) const;
 
-    bool isFsPresent() const;
+  uint8_t getTimeoutTimeSeconds() const;
+  void setTimeoutTime(uint8_t time_seconds) const;
+
+  bool isFsPresent() const;
 
 
 

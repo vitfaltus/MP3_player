@@ -38,8 +38,11 @@ namespace config
         constexpr char CurrentSongFile[] = "/.current_song_path";
         constexpr char DefaultVolumeFile[] = "/.default_volume_path";
         constexpr char TimeOutFile[] = "/.timeout_time";
+    }
 
-
+    namespace SizeConstraints
+    {
+        constexpr uint8_t maxStringLength = 32;
     }
 
 }

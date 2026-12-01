@@ -4,6 +4,7 @@
 
 #include <Adafruit_SSD1306.h>
 
+#include "config.hpp"
 #include "input_handler.hpp"
 
 #define MAX_TIMEOUT_SECONDS 60
@@ -43,7 +44,9 @@ class DisplayHandler
 
     static constexpr uint8_t Width = 128, Height = 64;
     TopBannerState topBanner;
-    char* SongName = nullptr;
+
+    char SongName[config::SizeConstraints::maxStringLength];
+    char ArtistName[config::SizeConstraints::maxStringLength];
 
 
     unsigned long LastMillis= 0;
@@ -51,19 +54,25 @@ class DisplayHandler
     bool ScreenDimmed = false;
 
     void drawOnBoot();
-    static char* parseName(const char* song_path);
+
+
     void dimScreen(bool cond);
 
 public:
     DisplayHandler();
 
-    ~DisplayHandler();
+    void displayErrorMessage(const char* error_message, uint8_t delay_time);
 
+    // This method returns true, if the display was turned on by the input.
+    bool displayDimmingRoutine(InputHandler::ButtonPress ButtonInput);
+
+    // top banner (displays on every screen)
     void initTopBanner(float volt, float vol, bool sd);
 
     void drawTopBanner();
 
-    void changeSongName(const char* song_path);
+    // song playing song
+    void changeSong(const char* songName, const char* artistName);
 
     void changeBatteryVoltage(float battery_voltage);
 
@@ -73,14 +82,11 @@ public:
 
     void drawPlay();
 
-    // This method returns true, if the display was turned on by the input.
-    bool displayDimmingRoutine(InputHandler::ButtonPress ButtonInput);
-
-    // Draws const labels on screen and resets the font size.
     void drawSongTemplate();
 
-    void showSongScreen(const char* song_path, float battery_voltage, float volume_level);
+    void showSongScreen(const char* songName, const char* artistName, float battery_voltage, float volume_level);
 
+    // menus and other settings
     void drawMenuScreen(uint8_t selector_positon);
 
     void drawDebugScreen(multi_heap_info_t& info);
@@ -101,7 +107,6 @@ public:
 
     void decrementTimeout();
 
-    void displayErrorMessage(const char* error_message, uint8_t delay_time);
 };
 
 #endif
