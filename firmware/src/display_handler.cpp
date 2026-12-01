@@ -57,6 +57,7 @@ void DisplayHandler::changeSong(const char* songName, const char* artistName)
     display.print(songName);
 
     display.setTextSize(1);
+    display.fillRect(35, 36, 87, 6, 0x0000);
     display.setCursor(35, 40);
     display.print(artistName);
 
