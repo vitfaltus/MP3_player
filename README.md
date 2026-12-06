@@ -1,4 +1,4 @@
-![preview](images/preview_1.png)
+<img src="images/preview_1.png" width="128"/>
 # MP3 player
 This repository is dedicated to my open source MP3 player project. The main goal of this project is to learn more about embedded software engineering and a little bit of circuit design. Apart from writing the firmware and designing the main board, I have also designed a 3D model of the device that is suitable for 3D printing.
 
