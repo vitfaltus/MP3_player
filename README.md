@@ -1,5 +1,5 @@
 
-<p align="right">
+<p align="left">
   
   <img src="images/preview_1.png" width="256" alt="accessibility text">
 </p>
