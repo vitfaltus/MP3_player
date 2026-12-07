@@ -249,7 +249,7 @@ bool C_SongPlayer::getThreeSongNames(unsigned song_start_position,std::array<cha
 }
 
 void C_SongPlayer::parseCurrentSongPath( char songName[config::SizeConstraints::maxStringLength],
-    char artistName[config::SizeConstraints::maxStringLength])
+    char artistName[config::SizeConstraints::maxStringLength]) const
 {
 
     const char* songPath = CurrentSong->getSongPath();
@@ -312,11 +312,21 @@ char* C_SongPlayer::getSongPath() const
 
 char* C_SongPlayer::getCurrentSongName()
 {
+    if (!songDataRefreshed) {
+        songDataRefreshed = true;
+        parseCurrentSongPath(currentSongName, currentArtistName);
+    }
+
     return currentSongName;
+
 }
 
 char* C_SongPlayer::getCurrentSongArtist()
 {
+    if (!songDataRefreshed) {
+        songDataRefreshed = true;
+        parseCurrentSongPath(currentSongName, currentArtistName);
+    }
     return currentArtistName;
 }
 

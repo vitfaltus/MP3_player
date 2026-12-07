@@ -18,6 +18,8 @@ class C_SongPlayer
     Song* CurrentSong;
     char currentSongName[config::SizeConstraints::maxStringLength];
     char currentArtistName[config::SizeConstraints::maxStringLength];
+    bool songDataRefreshed = false;
+
     bool Paused;
 
     static char* addDirSlash(const char* s);
@@ -43,7 +45,7 @@ public:
     // false -> data in names invalid
     bool getThreeSongNames(unsigned song_start_position, std::array<char*, 3>& DisplaySongArr) const;
 
-    void parseCurrentSongPath(char songName[config::SizeConstraints::maxStringLength], char artistName[config::SizeConstraints::maxStringLength]);
+    void parseCurrentSongPath(char songName[config::SizeConstraints::maxStringLength], char artistName[config::SizeConstraints::maxStringLength]) const;
 
     [[nodiscard]] char* getSongPath() const;
 
