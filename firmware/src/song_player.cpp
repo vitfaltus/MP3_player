@@ -20,9 +20,8 @@ char* C_SongPlayer::addDirSlash(const char* s)
 }
 bool C_SongPlayer::isMP3File(const char* s)
 {
-    constexpr char MP3Extension[] = ".mp3";
 
-    if (strlen(s) <= strlen(MP3Extension))
+    if (strlen(s) <= strlen(mp3))
     {
         return false;
     }
@@ -36,16 +35,29 @@ bool C_SongPlayer::isMP3File(const char* s)
 
 
 
-    for (int i = strlen(MP3Extension)-1; i >= 0 ; i--)
+    for (int i = strlen(mp3)-1; i >= 0 ; i--)
     {
         current_char--;
-        if (MP3Extension[i] != *current_char)
+        if (mp3[i] != *current_char)
         {
             return false;
         }
     }
     return true;
 
+
+}
+
+
+void C_SongPlayer::trimFileExtension(char* string) const
+{
+    size_t len = strnlen(string, config::SizeConstraints::maxStringLength);
+
+    if (len < 4) return;
+
+    if (strncmp(&(string[len-5]),mp3,strlen(mp3)) != 0) return;
+
+    string[len-5] = '\0';
 
 }
 
@@ -205,6 +217,7 @@ void C_SongPlayer::createPlaylist(File& current_dir)
         }
     }
 }
+
 void C_SongPlayer::rollToSong(const char* song_path)
 {
     if (!song_path)
@@ -259,7 +272,7 @@ void C_SongPlayer::parseCurrentSongPath( char songName[config::SizeConstraints::
     uint8_t nameCounter = 0;
     uint8_t artistCounter = 0;
 
-    bool nameParsed = false;
+    bool artistNameParsed = false;
 
 
     if (songPath[pathCounter] == '/') pathCounter++;
@@ -267,7 +280,7 @@ void C_SongPlayer::parseCurrentSongPath( char songName[config::SizeConstraints::
 
     while (songPath[pathCounter] != '\0')
     {
-        if (nameParsed)
+        if (artistNameParsed)
         {
             if (nameCounter >= config::SizeConstraints::maxStringLength-1)
             {
@@ -276,12 +289,11 @@ void C_SongPlayer::parseCurrentSongPath( char songName[config::SizeConstraints::
             }
             songName[nameCounter] = songPath[pathCounter];
             nameCounter++;
-
         }
 
         else if (songPath[pathCounter] == '-')
         {
-            nameParsed = true;
+            artistNameParsed = true;
         }
         else
         {
@@ -299,8 +311,23 @@ void C_SongPlayer::parseCurrentSongPath( char songName[config::SizeConstraints::
 
     songName[nameCounter < config::SizeConstraints::maxStringLength - 1 ?
         ++nameCounter : nameCounter] = '\0';
+
+    if (artistCounter > config::SizeConstraints::maxStringLength -1)
+    {
+        artistCounter = config::SizeConstraints::maxStringLength -1;
+    }
+
     artistName[artistCounter < config::SizeConstraints::maxStringLength -1 ?
         ++artistCounter : artistCounter] = '\0';
+
+    if (nameCounter == 1)
+    {
+        strncpy(songName, artistName, artistCounter);
+        songName[config::SizeConstraints::maxStringLength - 1] = '\0';
+        artistName[0] = '\0';
+    }
+
+    trimFileExtension(songName);
 
 
 }

@@ -10,12 +10,14 @@
 
 class C_SongPlayer
 {
+    static constexpr char mp3[] = ".mp3";
 
     char* RootPath;
 
     Song* RootSong;
 
     Song* CurrentSong;
+
     char currentSongName[config::SizeConstraints::maxStringLength];
     char currentArtistName[config::SizeConstraints::maxStringLength];
     bool songDataRefreshed = false;
@@ -24,6 +26,8 @@ class C_SongPlayer
 
     static char* addDirSlash(const char* s);
     static bool isMP3File(const char* s);
+
+    void trimFileExtension(char* string) const ;
 
     void createSequentialPlaylist(const char* path);
 
