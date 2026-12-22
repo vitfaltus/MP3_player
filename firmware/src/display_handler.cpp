@@ -143,20 +143,21 @@ void DisplayHandler::showSongScreen(const char* songName, const char* artistName
 void DisplayHandler::drawMenuScreen(const uint8_t selector_positon)
 {
     display.clearDisplay();
+
     display.setTextSize(1);
 
     display.setTextWrap(false);
 
-    display.setCursor(4, 18);
+    display.setCursor(4, 20);
     display.println("Songs selection");
 
-    display.setCursor(4, 33);
+    display.setCursor(4, 35);
     display.println("Settings");
 
-    display.setCursor(4, 48);
+    display.setCursor(4, 50);
     display.println("Debug info");
 
-    display.drawRoundRect(2, 16 + selector_positon*15, 95, 12, 3, SSD1306_WHITE);
+    display.drawRoundRect(2,  selector_positon*15 + 12, 95, 12, 3, SSD1306_WHITE);
 
     display.display();
 }
@@ -199,16 +200,16 @@ void DisplayHandler::drawSongSelectScreen(const std::array<char*, 3>& DisplaySon
 
     display.setTextWrap(false);
 
-    display.setCursor(4, 18);
+    display.setCursor(4, 20);
     display.println(DisplaySongArr[0]);
 
-    display.setCursor(4, 33);
+    display.setCursor(4, 35);
     display.println(DisplaySongArr[1]);
 
-    display.setCursor(4, 48);
+    display.setCursor(4, 50);
     display.println(DisplaySongArr[2]);
 
-    display.drawRoundRect(2, 16 + selector_positon*15, 126, 12, 3, SSD1306_WHITE);
+    display.drawRoundRect(2, 12 + selector_positon*15, 126, 12, 3, SSD1306_WHITE);
 
     display.display();
 }
@@ -220,13 +221,13 @@ void DisplayHandler::drawSettingsScreen(uint8_t selector_positon)
 
     display.setTextWrap(false);
 
-    display.setCursor(4, 18);
+    display.setCursor(4, 20);
     display.println("Default volume");
 
-    display.setCursor(4, 33);
+    display.setCursor(4, 35);
     display.println("Timeout time");
 
-    display.drawRoundRect(2, selector_positon*15, 126, 12, 3, SSD1306_WHITE);
+    display.drawRoundRect(2, selector_positon*15 + 12 , 126, 12, 3, SSD1306_WHITE);
 
     display.display();
 }
